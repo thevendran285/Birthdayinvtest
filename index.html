@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rupekha Devi's 21st Birthday Invitation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Balloons -->
+  <div id="balloons"></div>
+
+  <!-- Card -->
+  <div class="card" id="inviteCard">
+    <div class="card-inner">
+      <!-- Front -->
+      <div class="card-face card-front">
+        <h1 class="fade-in">✨ 21 ✨</h1>
+        <h2 class="fade-in">You're Invited to Rupekha Devi's Birthday Celebration!</h2>
+        <p>Join us to celebrate</p>
+        <p><strong>Date:</strong> 15th November 2025</p>
+        <p><strong>Time:</strong> 7:00 PM</p>
+
+        <!-- Countdown -->
+        <div id="countdown" class="countdown"></div>
+
+        <!-- RSVP -->
+        <a href="https://forms.gle/your-form-link" target="_blank">
+          <button class="btn" onclick="event.stopPropagation();">RSVP</button>
+        </a>
+        <p class="hint">Click the card to view details</p>
+      </div>
+
+      <!-- Back -->
+      <div class="card-face card-back">
+        <h2>Party Location 🎂</h2>
+        <p>Slim River Address</p>
+
+        <!-- Open in Waze -->
+        <a href="https://waze.com/ul" target="_blank">
+          <button class="btn" onclick="event.stopPropagation();">Open in Waze</button>
+        </a>
+
+        <!-- QR Code -->
+        <div id="qrcode"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="musicToggle" class="music-btn">🎵</button>
+  <iframe id="musicPlayer" width="0" height="0" 
+    src="https://www.youtube.com/embed/Ho32Oh6b4jc?autoplay=1&loop=1&playlist=Ho32Oh6b4jc" 
+    frameborder="0" allow="autoplay"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

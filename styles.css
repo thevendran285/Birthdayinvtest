@@ -1,0 +1,201 @@
+/* General */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #3b1c32, #b76e79, #e8b7b7, #f9e0dc);
+  background-size: 400% 400%;
+  animation: backgroundShift 15s ease infinite;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Confetti */
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Balloons */
+#balloons {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 60px;
+  height: 80px;
+  border-radius: 50%;
+  opacity: 0.85;
+  animation: float 10s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
+}
+
+/* Card */
+.card {
+  width: 350px;
+  height: 500px;
+  perspective: 1000px;
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card Sides */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(145deg, #b76e79, #d8a39d, #f6e1e1);
+  color: #fffaf7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px solid #ffd9cc;
+  top: 0;
+  left: 0;
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+
+.card-front h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(255, 182, 193, 0.9);
+}
+
+.card-front h2 {
+  font-size: 1.7rem;
+  margin: 15px 0 20px;
+}
+
+.card-front p.hint {
+  font-size: 0.9rem;
+  margin-top: 25px;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card-back h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* Countdown */
+.countdown {
+  margin: 15px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffd9cc;
+  text-shadow: 0 0 5px #b76e79;
+}
+
+/* Buttons */
+.btn {
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: linear-gradient(145deg, #b76e79, #e8b7b7);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  transition: transform 0.2s, background 0.3s;
+  z-index: 10;
+  position: relative;
+}
+
+.btn:hover {
+  transform: scale(1.07);
+  background: linear-gradient(145deg, #d48893, #f6d5d5);
+}
+
+/* Music Button */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 15px;
+  border-radius: 50%;
+  border: none;
+  background: #b76e79;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  transition: transform 0.2s;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Fade in effect */
+.fade-in {
+  animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Flip-back glow */
+.card-glow {
+  box-shadow: 0 0 25px 8px #ffd9cc;
+  animation: glowPulse 0.6s forwards;
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0px 0px #ffd9cc; }
+  50% { box-shadow: 0 0 30px 12px #ffd9cc; }
+  100% { box-shadow: 0 0 0px 0px #ffd9cc; }
+}
